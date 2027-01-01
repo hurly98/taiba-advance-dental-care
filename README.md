@@ -47,3 +47,31 @@ Preloader, scroll progress, page-transition curtain, scroll reveals, animated co
 - Generated images can be swapped for real clinic/doctor photos of the same filenames
 
 Appointments save locally in the visitor's browser (`localStorage`). To receive real bookings, connect the submit handler in `initBookingForm()` in `app.js` to a backend, WhatsApp, or email service.
+
+
+---
+
+## SEO checklist (built in)
+
+- ✅ Optimised title & meta description with local keywords (Humayun Nagar, Hyderabad)
+- ✅ Canonical URL, robots meta, geo meta tags
+- ✅ Open Graph + Twitter Card (rich preview banner: assets/og-banner.jpg)
+- ✅ JSON-LD structured data: Dentist (LocalBusiness) + Person (doctor) + WebSite + FAQPage
+- ✅ sitemap.xml + robots.txt (sitemap referenced)
+- ✅ Favicon (SVG) + apple-touch-icon + PWA manifest + theme colour
+- ✅ Hero image preloaded with fetchpriority=high (fast LCP); lazy loading + width/height on all other images (no layout shift)
+
+## Google Search Console (2 minutes, do once)
+
+1. Open https://search.google.com/search-console → sign in with any Google account
+2. Choose **URL prefix** → enter https://www.taibaadvancedentalcare.online
+3. Pick **HTML tag** verification → copy the `content="xxxx"` code from the meta tag they show
+4. Send that code to your web assistant (it will be added to the site `<head>`, then click Verify)
+5. After verifying: **Sitemaps → add** `sitemap.xml` → Submit
+6. (Optional) Do the same on Bing Webmaster Tools with the URL Import option
+
+## Google Business Profile — the #1 local SEO step
+
+Create/claim the clinic at https://business.google.com — same name, address and phone as on
+the website (NAP consistency). Add the website link, photos, timings, and ask happy patients
+for reviews. This is what shows the clinic on Google Maps and "dentist near me" searches.
