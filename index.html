@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taiba Advanced Dental Care — Dr. Habeebuddin Basheer, B.D.S, P.C.A.D | Humayun Nagar, Hyderabad</title>
+  <meta name="description" content="Taiba Advanced Dental Care in Humayun Nagar, Hyderabad — Dr. Habeebuddin Basheer (B.D.S, P.C.A.D) with 27 years of experience. Scaling, Filling, Root Canal Treatment, FPD, Ceramic Caps, Implants, Extraction, Smile Design, Full Mouth Implants, Orthodontics & At-Home Check-ups. Free dental check-up & 50% off. Call +91 78933 96022." />
+  <meta name="theme-color" content="#0c3b3a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ SVG ICON SPRITE ============ -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 2.5c-2.4 0-3.8 1.3-5.4 1.3-1.7 0-3 .9-3.4 2.7-.6 2.6.3 5.4 1.3 8.1.7 1.9 1.1 4.2 2.1 6.1.6 1.1 1.5 1.3 2.3.8.9-.6 1.2-2.1 1.6-3.5.3-1.1.7-1.8 1.5-1.8s1.2.7 1.5 1.8c.4 1.4.7 2.9 1.6 3.5.8.5 1.7.3 2.3-.8 1-1.9 1.4-4.2 2.1-6.1 1-2.7 1.9-5.5 1.3-8.1-.4-1.8-1.7-2.7-3.4-2.7-1.6 0-3-1.3-5.4-1.3Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.6v5.6c0 5 3.2 9.3 7.5 10.8 4.3-1.5 7.5-5.8 7.5-10.8V5.6L12 2.5Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="m16 10.5 5.5-3v9l-5.5-3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9Z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.4 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9L12 2.8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h13"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.2 0-2.4-.3-3.4-.8L4 20l1.5-4.3A7.5 7.5 0 1 1 20 11.5Z"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3M4 12h16"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8.5 7 12l5-7 5 7 4-3.5-1.6 10H4.6L3 8.5Z"/></symbol>
+    <symbol id="i-align" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M12 5v14M9 8h6M9 11h6M9 14h6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-10.4A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8 2.7c0 5.5-8 10.4-8 10.4Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-14 3.5-14 10a6 6 0 0 0 6 6c6.5 0 8-8 8-16Z"/><path d="M6 20c2.5-4.5 6-8 11-11"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 19h16"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 5H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h3v-2H6V8h4V5ZM21 5h-5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h3v-2h-2V8h4V5Z"/><path d="M5 14c0 3.5 2 5 5 5M16 14c0 3.5 2 5 5 5"/></symbol>
+  </svg>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">
+        <svg class="preloader__tooth" viewBox="0 0 24 24"><use href="#i-tooth"/></svg>
+      </div>
+      <div class="preloader__word">TAIBA</div>
+      <div class="preloader__sub">ADVANCED DENTAL CARE · GOOD TEETH PROMISE… GOOD HEALTH…</div>
+      <div class="preloader__bar"><span id="preloaderFill"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#/" class="brand" data-link aria-label="Taiba Advanced Dental Care — Home">
+        <span class="brand__mark">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 6.5c-3.2 0-5 1.8-7.2 1.8-2.3 0-4 1.2-4.5 3.6-.8 3.5.4 7.2 1.7 10.8.9 2.5 1.5 5.6 2.8 8.1.8 1.5 2 1.7 3.1 1 1.2-.8 1.6-2.8 2.1-4.7.4-1.5.9-2.4 2-2.4s1.6.9 2 2.4c.5 1.9.9 3.9 2.1 4.7 1.1.7 2.3.5 3.1-1 1.3-2.5 1.9-5.6 2.8-8.1 1.3-3.6 2.5-7.3 1.7-10.8-.5-2.4-2.2-3.6-4.5-3.6-2.2 0-4-1.8-7.2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M20 10v13M15.5 14.5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Taiba</strong>
+          <small>ADVANCED DENTAL CARE</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#/" data-link data-route="/" class="nav__link">Home</a>
+        <a href="#/services" data-link data-route="/services" class="nav__link">Treatments</a>
+        <a href="#/consulting" data-link data-route="/consulting" class="nav__link">Online Consult</a>
+        <a href="#/appointment" data-link data-route="/appointment" class="nav__link">Appointment</a>
+        <a href="#/about" data-link data-route="/about" class="nav__link">About</a>
+        <div class="nav__mobile-foot">
+          <a href="tel:+917893396022" class="btn btn--outline btn--full"><svg class="icon"><use href="#i-phone"/></svg> Call the clinic</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn header__bookings" id="bookingsBtn" aria-label="My appointments" title="My appointments">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          <span class="badge-dot" id="bookingsBadge" hidden>0</span>
+        </button>
+        <a href="#/appointment" data-link class="btn btn--primary header__cta"><span>Book a Visit</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAGE TRANSITION CURTAIN ============ -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"><span></span></div>
+
+  <!-- ============ MAIN / VIEWS ============ -->
+  <main id="app">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section class="view" data-view="/" id="view-home">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero__bg-orb hero__bg-orb--1"></div>
+        <div class="hero__bg-orb hero__bg-orb--2"></div>
+        <div class="hero__grid container">
+          <div class="hero__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Taiba Advanced Dental Care · Humayun Nagar, Hyderabad</div>
+            <h1 class="hero__title">
+              <span class="line-mask"><span class="line-inner" style="--d:.15s">Where science</span></span>
+              <span class="line-mask"><span class="line-inner" style="--d:.28s">meets the <em>art</em></span></span>
+              <span class="line-mask"><span class="line-inner" style="--d:.41s">of smiling.</span></span>
+            </h1>
+            <p class="hero__lead reveal" style="--d:.55s">Complete dental treatments under one roof — led by <strong>Dr. Habeebuddin Basheer</strong> (B.D.S, P.C.A.D) with 27 years of experience. From Scaling and Root Canal to Implants, Smile Design, Orthodontics and convenient At-Home Check-ups.</p>
+            <div class="hero__offer reveal" style="--d:.6s"><svg class="icon"><use href="#i-sparkle"/></svg><span><strong>Free Dental Check-up</strong> &amp; 50% Off All Treatments</span></div>
+            <div class="hero__btns reveal" style="--d:.68s">
+              <a href="#/appointment" data-link class="btn btn--primary btn--lg magnetic"><span>Book Your Appointment</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a href="#/services" data-link class="btn btn--ghost btn--lg magnetic"><span>View All Treatments</span></a>
+            </div>
+            <div class="hero__trust reveal" style="--d:.82s">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar-stack__item" style="--i:0">H</span>
+                <span class="avatar-stack__item" style="--i:1">27</span>
+                <span class="avatar-stack__item" style="--i:2">+</span>
+              </div>
+              <div class="hero__trust-text">
+                <div class="stars" aria-label="27 years of experience"><svg><use href="#i-sparkle"/></svg><svg><use href="#i-sparkle"/></svg><svg><use href="#i-sparkle"/></svg><b>27+ Years</b></div>
+                <span>One dedicated dentist · Dr. Habeebuddin Basheer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal-visual">
+            <div class="hero__arch hero__arch--back"></div>
+            <div class="hero__arch hero__arch--front" id="heroArch">
+              <img src="assets/doctor.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Dr. Habeebuddin Basheer — your dentist at Taiba Advanced Dental Care" class="hero__img" />
+              <div class="hero__img-shade"></div>
+            </div>
+            <div class="hero__float hero__float--top" data-parallax="0.06">
+              <span class="hero__float-icon"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+              <div><strong>Smile Design</strong><small>Confident, natural results</small></div>
+            </div>
+            <div class="hero__float hero__float--bottom" data-parallax="-0.05">
+              <span class="hero__float-icon hero__float-icon--green"><svg class="icon"><use href="#i-home"/></svg></span>
+              <div><strong>At-Home Check-ups</strong><small>Dental care at your doorstep</small></div>
+            </div>
+            <div class="hero__seal" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="hero__seal-ring">
+                <defs><path id="sealPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                <text><textPath href="#sealPath">GOOD TEETH PROMISE • GOOD HEALTH • ADVANCED DENTAL CARE • </textPath></text>
+              </svg>
+              <svg class="icon hero__seal-tooth"><use href="#i-tooth"/></svg>
+            </div>
+          </div>
+        </div>
+        <a href="#stats" class="hero__scroll" aria-label="Scroll to explore"><span class="hero__scroll-mouse"></span><span>Scroll to explore</span></a>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Scaling</span><i>✦</i><span>Filling</span><i>✦</i><span>Root Canal Treatment</span><i>✦</i><span>FPD</span><i>✦</i><span>Ceramic Cap</span><i>✦</i><span>Implants</span><i>✦</i><span>Extraction</span><i>✦</i><span>Smile Design</span><i>✦</i><span>Full Mouth Implants</span><i>✦</i><span>Orthodontics</span><i>✦</i><span>At-Home Check-ups</span><i>✦</i>
+          <span>Scaling</span><i>✦</i><span>Filling</span><i>✦</i><span>Root Canal Treatment</span><i>✦</i><span>FPD</span><i>✦</i><span>Ceramic Cap</span><i>✦</i><span>Implants</span><i>✦</i><span>Extraction</span><i>✦</i><span>Smile Design</span><i>✦</i><span>Full Mouth Implants</span><i>✦</i><span>Orthodontics</span><i>✦</i><span>At-Home Check-ups</span><i>✦</i>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section class="stats band-dark" id="stats">
+        <div class="container stats__grid">
+          <div class="stat reveal"><div class="stat__num" data-count="27" data-suffix="+">0</div><div class="stat__label">Years of Experience</div></div>
+          <div class="stat reveal" style="--d:.1s"><div class="stat__num" data-count="12" data-suffix="">0</div><div class="stat__label">Complete Treatments</div></div>
+          <div class="stat reveal" style="--d:.2s"><div class="stat__num" data-count="1" data-suffix="">0</div><div class="stat__label">Dedicated Dentist</div></div>
+          <div class="stat reveal" style="--d:.3s"><div class="stat__num" data-count="100" data-suffix="%">0</div><div class="stat__label">Personal Attention</div></div>
+        </div>
+      </section>
+
+      <!-- FEATURED SERVICES -->
+      <section class="section section--services">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow reveal"><span class="eyebrow__line"></span> Complete Dental Treatments</div>
+              <h2 class="section-title reveal" style="--d:.08s">Everything your smile <em>needs</em></h2>
+            </div>
+            <p class="section-head__aside reveal" style="--d:.15s">Every treatment is performed personally by Dr. Habeebuddin Basheer, bringing 27 years of experience to your care.</p>
+          </div>
+          <div class="featured-grid" id="featuredServices"></div>
+          <div class="section-foot reveal">
+            <a href="#/services" data-link class="btn btn--outline btn--lg magnetic"><span>Explore All Treatments</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- AT-HOME CHECK-UPS FEATURE -->
+      <section class="section section--home-visit">
+        <div class="container home-visit__grid">
+          <div class="home-visit__visual reveal">
+            <img src="assets/home-visit.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Dr. Habeebuddin Basheer conducting an at-home dental check-up" />
+            <div class="home-visit__badge"><svg class="icon"><use href="#i-home"/></svg><span>Care at your doorstep</span></div>
+          </div>
+          <div class="home-visit__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> At-Home Check-ups</div>
+            <h2 class="section-title reveal" style="--d:.06s">Dental care that comes <em>to you</em></h2>
+            <p class="body-copy reveal" style="--d:.12s">Unable to visit the clinic? Dr. Habeebuddin Basheer offers doorstep dental check-ups — a thorough oral examination, clear guidance on next steps, and the comfort of being assessed in your own home.</p>
+            <ul class="check-list reveal" style="--d:.18s">
+              <li><svg class="icon"><use href="#i-check"/></svg> Complete oral health check-up at home</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Ideal for seniors, homebound patients &amp; busy families</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Honest treatment advice &amp; follow-up planning</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Scheduled at a time that suits you</li>
+            </ul>
+            <a href="#/appointment?mode=home&service=At-Home%20Check-ups" data-link class="btn btn--primary magnetic reveal" style="--d:.24s"><span>Book an At-Home Check-up</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMILE PREVIEW (interactive before/after) -->
+      <section class="section section--preview">
+        <div class="container preview__grid">
+          <div class="preview__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Smile Design</div>
+            <h2 class="section-title reveal" style="--d:.06s">See the possibilities <em>before</em> we begin</h2>
+            <p class="body-copy reveal" style="--d:.12s">Dr. Habeebuddin Basheer plans each Smile Design with careful attention to your facial proportions, tooth shape and shade — so you know what to expect before treatment starts.</p>
+            <ul class="check-list reveal" style="--d:.18s">
+              <li><svg class="icon"><use href="#i-check"/></svg> Natural-looking proportions matched to your face</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Discuss options clearly before any procedure</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Combine with Implants or FPD where needed</li>
+            </ul>
+            <a href="#/appointment?service=Smile%20Design" data-link class="btn btn--primary magnetic reveal" style="--d:.24s"><span>Book a Smile Design Consult</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="preview__visual reveal" style="--d:.1s">
+            <div class="compare" id="compare" style="--pos:52%">
+              <div class="compare__img compare__img--before">
+                <img src="assets/doctor.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Smile design visualization before" />
+                <span class="compare__tag">BEFORE</span>
+              </div>
+              <div class="compare__img compare__img--after" id="compareAfter">
+                <img src="assets/doctor.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Smile design visualization after" />
+                <span class="compare__tag compare__tag--gold">SMILE DESIGN</span>
+              </div>
+              <div class="compare__handle" id="compareHandle" role="slider" tabindex="0" aria-label="Smile design preview comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><span>‹ ›</span></div>
+            </div>
+            <p class="preview__note">Drag the slider · Illustrative smile design preview</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY US -->
+      <section class="section section--why">
+        <div class="container why__grid">
+          <div class="why__visual reveal">
+            <div class="why__img-wrap">
+              <img src="assets/clinic-interior.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Calm, modern treatment room at Taiba Advanced Dental Care" />
+            </div>
+            <div class="why__card">
+              <svg class="icon"><use href="#i-shield"/></svg>
+              <div><strong>One doctor, start to finish</strong><small>Personal care from Dr. Habeebuddin Basheer</small></div>
+            </div>
+          </div>
+          <div class="why__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Why Taiba Advanced Dental Care</div>
+            <h2 class="section-title reveal" style="--d:.06s">Experience you can <em>trust</em></h2>
+            <p class="body-copy reveal" style="--d:.12s">A calm, unhurried clinic where 27 years of clinical experience meets genuinely personal attention — for every treatment, every patient.</p>
+            <div class="why__list">
+              <div class="why__item reveal" style="--d:.16s"><span class="why__num">01</span><div><h3>27 years of experience</h3><p>Dr. Habeebuddin Basheer brings nearly three decades of hands-on practice in complete dental treatments.</p></div></div>
+              <div class="why__item reveal" style="--d:.22s"><span class="why__num">02</span><div><h3>One dedicated dentist</h3><p>The same doctor understands your history and performs your treatment — no rotating faces.</p></div></div>
+              <div class="why__item reveal" style="--d:.28s"><span class="why__num">03</span><div><h3>Complete care under one roof</h3><p>Scaling, Root Canal, FPD, Implants, Extraction, Smile Design and Orthodontics — all in one place.</p></div></div>
+              <div class="why__item reveal" style="--d:.34s"><span class="why__num">04</span><div><h3>At-home check-ups &amp; online guidance</h3><p>Care beyond the clinic door, including doorstep check-ups and convenient online consultations.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONLINE CONSULT BANNER -->
+      <section class="section section--consult-banner">
+        <div class="container">
+          <div class="consult-banner reveal">
+            <div class="consult-banner__glow"></div>
+            <div class="consult-banner__copy">
+              <div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Online Dental Care</div>
+              <h2 class="section-title section-title--light">Speak with your dentist, <em>wherever</em> you are</h2>
+              <p>Book a video consultation with Dr. Habeebuddin Basheer to discuss your concern, understand treatment options and plan your next step — or arrange an At-Home Check-up.</p>
+              <div class="consult-banner__btns">
+                <a href="#/consulting" data-link class="btn btn--gold btn--lg magnetic"><span>Online Consulting</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+                <a href="#/appointment?mode=home&service=At-Home%20Check-ups" data-link class="btn btn--light-ghost btn--lg">Book At-Home Check-up</a>
+              </div>
+            </div>
+            <div class="consult-banner__visual">
+              <div class="video-card">
+                <div class="video-card__screen">
+                  <img src="assets/doctor.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Dr. Habeebuddin Basheer during an online consultation" />
+                  <span class="video-card__live"><i></i> LIVE CONSULT</span>
+                  <div class="video-card__self"><svg class="icon"><use href="#i-video"/></svg></div>
+                </div>
+                <div class="video-card__bar">
+                  <div><strong>Dr. Habeebuddin Basheer</strong><small>27+ Years Experience · Online</small></div>
+                  <span class="video-card__pulse"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="section section--process">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Your Journey</div>
+            <h2 class="section-title reveal" style="--d:.06s">Four simple steps to a <em>better</em> smile</h2>
+          </div>
+          <div class="timeline" id="timeline">
+            <div class="timeline__line"><span id="timelineFill"></span></div>
+            <div class="timeline__step reveal"><span class="timeline__dot">01</span><h3>Book your visit</h3><p>Choose an in-clinic visit, an online consultation or an at-home check-up.</p></div>
+            <div class="timeline__step reveal" style="--d:.1s"><span class="timeline__dot">02</span><h3>Examine &amp; listen</h3><p>Dr. Habeebuddin Basheer listens to your concern and assesses your oral health.</p></div>
+            <div class="timeline__step reveal" style="--d:.2s"><span class="timeline__dot">03</span><h3>Clear treatment plan</h3><p>Understand the recommended treatment, timeline and costs before we begin.</p></div>
+            <div class="timeline__step reveal" style="--d:.3s"><span class="timeline__dot">04</span><h3>Treatment &amp; aftercare</h3><p>Complete your care at the clinic, with online or at-home follow-ups when needed.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCTOR INTRO -->
+      <section class="section section--doctor">
+        <div class="container doctor__grid">
+          <div class="doctor__visual reveal">
+            <div class="doctor__frame"><img src="assets/doctor.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Dr. Habeebuddin Basheer, Founder and Dental Surgeon" /></div>
+            <div class="doctor__stamp"><svg class="icon"><use href="#i-sparkle"/></svg><span>27+ Years<br/>Experience</span></div>
+          </div>
+          <div class="doctor__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Meet Your Dentist</div>
+            <h2 class="section-title reveal" style="--d:.06s">Dr. <em>Habeebuddin</em> Basheer</h2>
+            <div class="doctor__role reveal" style="--d:.1s">Founder &amp; Chief Dental Surgeon · B.D.S, P.C.A.D · 27 Years of Experience</div>
+            <blockquote class="doctor__quote reveal" style="--d:.16s">“For nearly three decades, I've believed that good dental care starts with listening. Every patient deserves a clear explanation, an honest plan and treatment done with genuine care.”</blockquote>
+            <p class="body-copy reveal" style="--d:.22s">Dr. Habeebuddin Basheer personally leads and performs every treatment at Taiba Advanced Dental Care — from Scaling and Root Canal Treatment to FPD, Implants, Full Mouth Implants, Extraction, Smile Design and Orthodontics.</p>
+            <div class="doctor__tags reveal" style="--d:.28s"><span>Implants</span><span>Root Canal</span><span>Smile Design</span><span>Orthodontics</span><span>At-Home Check-ups</span></div>
+            <a href="#/about" data-link class="btn btn--outline magnetic reveal" style="--d:.32s"><span>More About Our Clinic</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TREATMENT HIGHLIGHTS CAROUSEL -->
+      <section class="section section--testimonials">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Complete Dental Treatments</div>
+            <h2 class="section-title reveal" style="--d:.06s">Nine treatments, <em>one</em> trusted dentist</h2>
+          </div>
+          <div class="carousel" id="testimonialCarousel">
+            <div class="carousel__track" id="testimonialTrack"></div>
+            <div class="carousel__controls">
+              <button class="circle-btn" id="testPrev" aria-label="Previous treatment"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+              <div class="carousel__dots" id="testDots"></div>
+              <button class="circle-btn" id="testNext" aria-label="Next treatment"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--faq">
+        <div class="container faq__grid">
+          <div>
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Good to Know</div>
+            <h2 class="section-title reveal" style="--d:.06s">Questions, <em>answered</em></h2>
+            <p class="body-copy reveal" style="--d:.12s">Still curious? Our care team is just a message away — chat with us anytime.</p>
+            <button class="btn btn--outline reveal" style="--d:.18s" data-open-chat><svg class="icon"><use href="#i-chat"/></svg><span>Chat with our team</span></button>
+          </div>
+          <div class="accordion" id="faqAccordion"></div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="section section--final-cta">
+        <div class="container">
+          <div class="final-cta reveal">
+            <div class="final-cta__orb"></div>
+            <div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Begin Your Journey</div>
+            <h2>Ready to take care of your <em>smile</em>?</h2>
+            <p>Book a visit with Dr. Habeebuddin Basheer at our Hyderabad clinic, an online consultation, or an at-home check-up.</p>
+            <div class="final-cta__btns">
+              <a href="#/appointment" data-link class="btn btn--gold btn--lg magnetic"><span>Book an Appointment</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a href="#/appointment?mode=home&service=At-Home%20Check-ups" data-link class="btn btn--light-ghost btn--lg">Book At-Home Check-up</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== SERVICES VIEW ==================== -->
+    <section class="view" data-view="/services" id="view-services" hidden>
+      <div class="page-hero">
+        <div class="page-hero__orb"></div>
+        <div class="container">
+          <div class="breadcrumb reveal"><a href="#/" data-link>Home</a><span>/</span><span>Treatments</span></div>
+          <div class="eyebrow eyebrow--light reveal" style="--d:.05s"><span class="eyebrow__line"></span> Complete Dental Treatments</div>
+          <h1 class="page-hero__title reveal" style="--d:.1s">Everything your smile <em>needs</em></h1>
+          <p class="page-hero__lead reveal" style="--d:.16s">All treatments are personally performed by Dr. Habeebuddin Basheer, with 27 years of experience — including convenient at-home check-ups.</p>
+        </div>
+      </div>
+
+      <section class="section section--catalog">
+        <div class="container">
+          <div class="catalog-bar reveal">
+            <div class="filter-tabs" id="serviceFilters" role="tablist" aria-label="Filter treatments by category"></div>
+            <div class="catalog-count"><span id="serviceCount">9</span> treatments</div>
+          </div>
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section--clinic-banner">
+        <div class="container">
+          <div class="clinic-banner reveal">
+            <img src="assets/clinic-room-1.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Inside a treatment room at Taiba Advanced Dental Care" />
+            <div class="clinic-banner__scrim"></div>
+            <div class="clinic-banner__copy">
+              <div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Our Clinic</div>
+              <h2 class="clinic-banner__title">A calm, fully equipped clinic in <em>Hyderabad</em></h2>
+              <p>Modern, comfortable and unhurried — so every visit, from a simple Scaling to Full Mouth Implants, feels easy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--promise">
+        <div class="container promise__grid">
+          <div class="promise__card reveal"><span class="promise__icon"><svg class="icon"><use href="#i-shield"/></svg></span><h3>27 years of experience</h3><p>Every treatment is carried out by one dedicated, experienced dentist — Dr. Habeebuddin Basheer.</p></div>
+          <div class="promise__card reveal" style="--d:.08s"><span class="promise__icon"><svg class="icon"><use href="#i-sparkle"/></svg></span><h3>Clear, upfront plans</h3><p>We explain your recommended treatment and costs clearly before any procedure begins.</p></div>
+          <div class="promise__card reveal" style="--d:.16s"><span class="promise__icon"><svg class="icon"><use href="#i-home"/></svg></span><h3>At-home check-ups</h3><p>Can't reach the clinic? Book a doorstep dental check-up at a time that suits you.</p></div>
+          <div class="promise__card promise__card--offer reveal" style="--d:.24s"><span class="promise__icon"><svg class="icon"><use href="#i-sparkle"/></svg></span><h3>Free check-up &amp; 50% off</h3><p>Current offers on all treatments — Scaling, Filling, Extraction, Root Canal Treatment &amp; Ceramic Caps.</p></div>
+        </div>
+      </section>
+
+      <section class="section section--final-cta">
+        <div class="container">
+          <div class="final-cta reveal">
+            <div class="final-cta__orb"></div>
+            <div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Not Sure Where to Start?</div>
+            <h2>Let us guide you to the <em>right</em> treatment</h2>
+            <p>Book an appointment or start with an online consultation with Dr. Habeebuddin Basheer.</p>
+            <div class="final-cta__btns">
+              <a href="#/appointment" data-link class="btn btn--gold btn--lg magnetic"><span>Book an Appointment</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn--light-ghost btn--lg" data-open-chat>Ask our care team</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== ONLINE CONSULTING VIEW ==================== -->
+    <section class="view" data-view="/consulting" id="view-consulting" hidden>
+      <div class="page-hero page-hero--consult">
+        <div class="page-hero__orb"></div>
+        <div class="container consult-hero__grid">
+          <div>
+            <div class="breadcrumb reveal"><a href="#/" data-link>Home</a><span>/</span><span>Online Consult</span></div>
+            <div class="eyebrow eyebrow--light reveal" style="--d:.05s"><span class="eyebrow__line"></span> Dental Care, Anywhere</div>
+            <h1 class="page-hero__title reveal" style="--d:.1s">Expert advice, <em>without</em> the commute</h1>
+            <p class="page-hero__lead reveal" style="--d:.16s">Connect with Dr. Habeebuddin Basheer over secure video to discuss your concern, understand treatment options and plan your next step — or book an At-Home Check-up.</p>
+            <div class="consult-hero__btns reveal" style="--d:.22s">
+              <a href="#/appointment?mode=online" data-link class="btn btn--gold btn--lg magnetic"><span>Book a Video Consult</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn--light-ghost btn--lg" data-open-chat><svg class="icon"><use href="#i-chat"/></svg><span>Chat with us first</span></button>
+            </div>
+          </div>
+          <div class="consult-hero__visual reveal" style="--d:.16s">
+            <div class="video-card video-card--large">
+              <div class="video-card__screen">
+                <img src="assets/doctor.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Dr. Habeebuddin Basheer on a video consultation" />
+                <span class="video-card__live"><i></i> SECURE VIDEO</span>
+                <div class="video-card__self"><svg class="icon"><use href="#i-video"/></svg><small>You</small></div>
+                <div class="video-card__waves"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="video-card__bar">
+                <div><strong>Dr. Habeebuddin Basheer</strong><small>27+ Years Experience · Available</small></div>
+                <span class="video-card__pulse"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEPS -->
+      <section class="section section--consult-steps">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> How It Works</div>
+            <h2 class="section-title reveal" style="--d:.06s">Three effortless <em>steps</em></h2>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card reveal"><span class="step-card__num">01</span><span class="step-card__icon"><svg class="icon"><use href="#i-calendar"/></svg></span><h3>Choose your slot</h3><p>Pick an online consultation or an at-home check-up and tell us your concern.</p></div>
+            <div class="step-card reveal" style="--d:.1s"><span class="step-card__num">02</span><span class="step-card__icon"><svg class="icon"><use href="#i-video"/></svg></span><h3>Speak with the doctor</h3><p>Meet Dr. Habeebuddin Basheer over secure video, or receive a doorstep examination.</p></div>
+            <div class="step-card reveal" style="--d:.2s"><span class="step-card__num">03</span><span class="step-card__icon"><svg class="icon"><use href="#i-sparkle"/></svg></span><h3>Get a clear plan</h3><p>Understand your treatment options — Scaling, Root Canal, FPD, Implants, Smile Design, Orthodontics or more — with complete clarity.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONSULT TYPES -->
+      <section class="section section--consult-types">
+        <div class="container">
+          <div class="section-head">
+            <div><div class="eyebrow reveal"><span class="eyebrow__line"></span> Choose Your Care</div><h2 class="section-title reveal" style="--d:.06s">Care that fits <em>your</em> needs</h2></div>
+            <p class="section-head__aside reveal" style="--d:.12s">Every consultation is private, one-on-one and conducted directly with Dr. Habeebuddin Basheer.</p>
+          </div>
+          <div class="consult-types-grid" id="consultTypes"></div>
+        </div>
+      </section>
+
+      <!-- INSTANT CHECK -->
+      <section class="section section--smile-check">
+        <div class="container smile-check__grid">
+          <div class="smile-check__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Quick Self-Check</div>
+            <h2 class="section-title reveal" style="--d:.06s">Not sure what you <em>need</em>?</h2>
+            <p class="body-copy reveal" style="--d:.12s">Answer three quick questions and we'll suggest the right way to start. Takes less than 30 seconds.</p>
+            <div class="smile-check__mini reveal" style="--d:.18s"><svg class="icon"><use href="#i-shield"/></svg><span>Your answers stay private and are never shared.</span></div>
+          </div>
+          <div class="quiz-card reveal" style="--d:.12s" id="quizCard">
+            <div class="quiz-card__progress"><span id="quizBar" style="width:33%"></span></div>
+            <div id="quizBody"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ for consulting -->
+      <section class="section section--faq">
+        <div class="container faq__grid">
+          <div><div class="eyebrow reveal"><span class="eyebrow__line"></span> Online Care FAQ</div><h2 class="section-title reveal" style="--d:.06s">Everything about <em>virtual</em> visits</h2><p class="body-copy reveal" style="--d:.12s">New to online dental care? Here's what to expect.</p></div>
+          <div class="accordion" id="consultFaqAccordion"></div>
+        </div>
+      </section>
+
+      <section class="section section--final-cta">
+        <div class="container">
+          <div class="final-cta reveal">
+            <div class="final-cta__orb"></div>
+            <div class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Ready When You Are</div>
+            <h2>Start with a <em>conversation</em></h2>
+            <p>Book a video consultation or an at-home check-up with Dr. Habeebuddin Basheer.</p>
+            <div class="final-cta__btns"><a href="#/appointment?mode=online" data-link class="btn btn--gold btn--lg magnetic"><span>Book a Video Consult</span><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== APPOINTMENT VIEW ==================== -->
+    <section class="view" data-view="/appointment" id="view-appointment" hidden>
+      <div class="page-hero page-hero--compact">
+        <div class="page-hero__orb"></div>
+        <div class="container">
+          <div class="breadcrumb reveal"><a href="#/" data-link>Home</a><span>/</span><span>Appointment</span></div>
+          <div class="eyebrow eyebrow--light reveal" style="--d:.05s"><span class="eyebrow__line"></span> Reserve Your Time</div>
+          <h1 class="page-hero__title reveal" style="--d:.1s">Book your <em>visit</em></h1>
+          <p class="page-hero__lead reveal" style="--d:.16s">A few simple steps and your place in our calendar is confirmed with Dr. Habeebuddin Basheer.</p>
+        </div>
+      </div>
+
+      <section class="section section--booking">
+        <div class="container booking__grid">
+          <div class="booking__main reveal">
+            <div class="stepper" id="bookingStepper">
+              <div class="stepper__item is-active" data-step="1"><span>1</span><small>Visit &amp; Care</small></div>
+              <div class="stepper__item" data-step="2"><span>2</span><small>Date &amp; Time</small></div>
+              <div class="stepper__item" data-step="3"><span>3</span><small>Your Details</small></div>
+              <div class="stepper__item" data-step="4"><span>4</span><small>Confirm</small></div>
+            </div>
+
+            <form id="bookingForm" novalidate>
+              <!-- STEP 1 -->
+              <div class="booking-step is-active" data-step="1">
+                <h2 class="booking-step__title">How would you like to see us?</h2>
+                <p class="booking-step__sub">Choose your visit format and the treatment you're interested in.</p>
+                <div class="mode-cards" id="modeCards">
+                  <button type="button" class="mode-card is-selected" data-mode="clinic">
+                    <span class="mode-card__icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+                    <strong>In-Clinic Visit</strong>
+                    <small>At our Hyderabad clinic</small>
+                    <span class="mode-card__check"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </button>
+                  <button type="button" class="mode-card" data-mode="home">
+                    <span class="mode-card__icon"><svg class="icon"><use href="#i-home"/></svg></span>
+                    <strong>At-Home Check-up</strong>
+                    <small>Doorstep dental check-up</small>
+                    <span class="mode-card__check"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </button>
+                  <button type="button" class="mode-card" data-mode="online">
+                    <span class="mode-card__icon"><svg class="icon"><use href="#i-video"/></svg></span>
+                    <strong>Online Consult</strong>
+                    <small>Secure video from home</small>
+                    <span class="mode-card__check"><svg class="icon"><use href="#i-check"/></svg></span>
+                  </button>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">Select a treatment <span>(optional — you can decide with the doctor)</span></label>
+                  <div class="service-chips" id="bookingServiceChips"></div>
+                </div>
+                <div class="booking-nav"><span></span><button type="button" class="btn btn--primary btn--lg" data-next="2"><span>Continue to Date &amp; Time</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="booking-step" data-step="2">
+                <h2 class="booking-step__title">Pick a date &amp; time</h2>
+                <p class="booking-step__sub">Showing the next 14 days — Sundays are by appointment. Choose a slot that works for you.</p>
+                <div class="field-group">
+                  <label class="field-label">Choose a day <span>(Sundays by appointment)</span></label>
+                  <div class="day-strip" id="dayStrip"></div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Available time slots</label>
+                  <div class="slot-group"><span class="slot-group__label">Morning</span><div class="slot-grid" id="morningSlots"></div></div>
+                  <div class="slot-group"><span class="slot-group__label">Afternoon &amp; Evening</span><div class="slot-grid" id="eveningSlots"></div></div>
+                </div>
+                <div class="booking-nav"><button type="button" class="btn btn--text" data-prev="1"><svg class="icon"><use href="#i-chevron-left"/></svg> Back</button><button type="button" class="btn btn--primary btn--lg" data-next="3"><span>Continue to Details</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              </div>
+
+              <!-- STEP 3 -->
+              <div class="booking-step" data-step="3">
+                <h2 class="booking-step__title">Tell us about yourself</h2>
+                <p class="booking-step__sub">Just the essentials so Dr. Habeebuddin Basheer can prepare for your visit.</p>
+                <div class="form-grid">
+                  <div class="field"><label for="bName">Full name <b>*</b></label><input id="bName" name="name" type="text" placeholder="Your full name" autocomplete="name" required /><span class="field-error" data-error="name"></span></div>
+                  <div class="field"><label for="bPhone">Phone number <b>*</b></label><input id="bPhone" name="phone" type="tel" placeholder="+91 78933 96022" autocomplete="tel" required /><span class="field-error" data-error="phone"></span></div>
+                  <div class="field"><label for="bEmail">Email address <b>*</b></label><input id="bEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /><span class="field-error" data-error="email"></span></div>
+                  <div class="field"><label for="bAge">Age</label><input id="bAge" name="age" type="number" min="1" max="110" placeholder="e.g. 28" /></div>
+                </div>
+                <div class="field"><label for="bNotes">Anything you'd like us to know?</label><textarea id="bNotes" name="notes" rows="3" placeholder="Tell us about your concern, previous treatments, or questions..."></textarea></div>
+                <label class="checkbox-row"><input type="checkbox" id="bConsent" /><span>I agree to be contacted regarding this appointment and understand my details are kept private.</span></label>
+                <span class="field-error" data-error="consent"></span>
+                <div class="booking-nav"><button type="button" class="btn btn--text" data-prev="2"><svg class="icon"><use href="#i-chevron-left"/></svg> Back</button><button type="button" class="btn btn--primary btn--lg" data-next="4"><span>Review Appointment</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              </div>
+
+              <!-- STEP 4 -->
+              <div class="booking-step" data-step="4">
+                <h2 class="booking-step__title">Review &amp; confirm</h2>
+                <p class="booking-step__sub">Please double-check your details before confirming.</p>
+                <div class="review-card" id="reviewCard"></div>
+                <div class="booking-nav"><button type="button" class="btn btn--text" data-prev="3"><svg class="icon"><use href="#i-chevron-left"/></svg> Back</button><button type="submit" class="btn btn--primary btn--lg" id="confirmBtn"><span>Confirm Appointment</span><svg class="icon"><use href="#i-check"/></svg></button></div>
+              </div>
+
+              <!-- SUCCESS -->
+              <div class="booking-success" id="bookingSuccess" hidden>
+                <div class="success-ring"><svg class="icon"><use href="#i-check"/></svg></div>
+                <div class="eyebrow"><span class="eyebrow__line"></span> You're All Set</div>
+                <h2>We look forward to <em>seeing</em> you!</h2>
+                <p>Your appointment is confirmed. A member of our care team will reach out shortly to share the details.</p>
+                <div class="success-ticket" id="successTicket"></div>
+                <div class="success-actions">
+                  <button class="btn btn--primary" id="downloadIcs"><svg class="icon"><use href="#i-download"/></svg><span>Add to Calendar</span></button>
+                  <a href="#/" data-link class="btn btn--outline">Back to Home</a>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="booking__aside reveal" style="--d:.12s">
+            <div class="summary-card">
+              <div class="summary-card__head"><svg class="icon"><use href="#i-sparkle"/></svg><h3>Your Booking Summary</h3></div>
+              <div class="summary-row"><span>Visit type</span><strong id="sumMode">In-Clinic Visit</strong></div>
+              <div class="summary-row"><span>Treatment</span><strong id="sumService">To be confirmed</strong></div>
+              <div class="summary-row"><span>Date</span><strong id="sumDate">Select a day</strong></div>
+              <div class="summary-row"><span>Time</span><strong id="sumTime">Select a slot</strong></div>
+              <div class="summary-card__divider"></div>
+              <div class="summary-note"><svg class="icon"><use href="#i-shield"/></svg><p>No payment is required to reserve your slot. Your treatment plan is discussed clearly before we begin.</p></div>
+              <div class="summary-promo"><svg class="icon"><use href="#i-sparkle"/></svg><span><strong>Free Dental Check-up</strong> &amp; 50% off all treatments</span></div>
+            </div>
+            <div class="aside-info">
+              <div class="aside-info__item"><svg class="icon"><use href="#i-person"/></svg><div><strong>Your dentist</strong><small>Dr. Habeebuddin Basheer, B.D.S, P.C.A.D<br/>27 years of experience</small></div></div>
+              <div class="aside-info__item"><svg class="icon"><use href="#i-clock"/></svg><div><strong>Clinic hours</strong><small>Mon – Sat · 11 AM – 2 PM &amp; 5 PM – 10 PM<br/>Sunday by appointment · At-home &amp; online slots by arrangement</small></div></div>
+              <div class="aside-info__item"><svg class="icon"><use href="#i-phone"/></svg><div><strong>Need help booking?</strong><small><a href="tel:+917893396022">+91 78933 96022</a> · or chat with us</small></div></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== ABOUT VIEW ==================== -->
+    <section class="view" data-view="/about" id="view-about" hidden>
+      <div class="page-hero page-hero--compact">
+        <div class="page-hero__orb"></div>
+        <div class="container">
+          <div class="breadcrumb reveal"><a href="#/" data-link>Home</a><span>/</span><span>About</span></div>
+          <div class="eyebrow eyebrow--light reveal" style="--d:.05s"><span class="eyebrow__line"></span> Our Story</div>
+          <h1 class="page-hero__title reveal" style="--d:.1s">27 years of <em>trusted</em> care</h1>
+          <p class="page-hero__lead reveal" style="--d:.16s">Taiba Advanced Dental Care is built around one dedicated dentist, complete dental treatments and genuinely personal attention.</p>
+        </div>
+      </div>
+
+      <section class="section section--about-story">
+        <div class="container about__grid">
+          <div class="about__imgs reveal">
+            <img src="assets/clinic-room-2.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Dental operatory chair inside Taiba Advanced Dental Care" class="about__img-main" />
+            <img src="assets/clinic-consult.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Consultation desk at Taiba Advanced Dental Care" class="about__img-sub" />
+          </div>
+          <div class="about__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Welcome to Taiba Advanced Dental Care</div>
+            <h2 class="section-title reveal" style="--d:.06s">Complete dental care, <em>personally</em> delivered</h2>
+            <p class="body-copy reveal" style="--d:.12s">Taiba Advanced Dental Care is a small, focused dental clinic led by Dr. Habeebuddin Basheer, who brings 27 years of hands-on experience to every patient he sees.</p>
+            <p class="body-copy reveal" style="--d:.18s">We offer complete dental treatments — Scaling, Root Canal Treatment, FPD, Implants, Extraction, Smile Design, Full Mouth Implants and Orthodontics — along with At-Home Check-ups for those who prefer care at home. One doctor, one clear plan, and unhurried attention at every visit.</p>
+            <div class="about__values reveal" style="--d:.24s">
+              <div><svg class="icon"><use href="#i-heart"/></svg><strong>One dedicated doctor</strong><span>Personal continuity of care.</span></div>
+              <div><svg class="icon"><use href="#i-clock"/></svg><strong>27 years' experience</strong><span>Established, dependable skill.</span></div>
+              <div><svg class="icon"><use href="#i-home"/></svg><strong>At-home check-ups</strong><span>Care that comes to you.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--doctor">
+        <div class="container doctor__grid">
+          <div class="doctor__visual reveal"><div class="doctor__frame"><img src="assets/doctor.svg" onerror="this.onerror=null;this.removeAttribute('src');this.style.background='linear-gradient(135deg,#0c3b3a,#17635a)';this.style.minHeight='200px'" alt="Dr. Habeebuddin Basheer" /></div></div>
+          <div class="doctor__copy">
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Your Dentist</div>
+            <h2 class="section-title reveal" style="--d:.06s">Dr. <em>Habeebuddin</em> Basheer</h2>
+            <div class="doctor__role reveal" style="--d:.1s">Founder &amp; Chief Dental Surgeon · B.D.S, P.C.A.D · 27 Years of Experience</div>
+            <p class="body-copy reveal" style="--d:.16s">With nearly three decades of clinical practice, Dr. Habeebuddin Basheer performs every treatment at Taiba Advanced Dental Care himself — from routine Scaling and Root Canal Treatment to FPD, Implants, Full Mouth Implants, Extraction, Smile Design and Orthodontics.</p>
+            <p class="body-copy reveal" style="--d:.22s">His approach is simple: listen carefully, explain every option in plain language, and deliver treatment with steady, experienced hands. He also offers At-Home Check-ups for patients who cannot easily visit the clinic.</p>
+            <a href="#/appointment" data-link class="btn btn--primary magnetic reveal" style="--d:.28s"><span>Book with Dr. Habeebuddin Basheer</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--contact">
+        <div class="container contact__grid">
+          <div>
+            <div class="eyebrow reveal"><span class="eyebrow__line"></span> Get in Touch</div>
+            <h2 class="section-title reveal" style="--d:.06s">We'd love to <em>hear</em> from you</h2>
+            <p class="body-copy reveal" style="--d:.12s">Questions about a treatment, an at-home check-up or booking a slot? Reach out and our care team will get back to you promptly.</p>
+            <div class="contact__list reveal" style="--d:.18s">
+              <div><svg class="icon"><use href="#i-pin"/></svg><span><strong>Clinic Address</strong>Skill Estate ‘A’ Block, Parking Area 503, Jahara Mashid Road, Beside Qamar Function Hall, Humayun Nagar, Hyderabad</span></div>
+              <div><svg class="icon"><use href="#i-phone"/></svg><span><strong>Phone</strong><a href="tel:+917893396022">+91 78933 96022</a></span></div>
+              <div><svg class="icon"><use href="#i-mail"/></svg><span><strong>Email</strong><a href="mailto:care@taibaadvancedentalcare.com">care@taibaadvancedentalcare.com</a></span></div>
+              <div><svg class="icon"><use href="#i-clock"/></svg><span><strong>Hours</strong>Mon – Sat · 11 AM – 2 PM &amp; 5 PM – 10 PM · Sunday by appointment</span></div>
+            </div>
+          </div>
+          <div class="contact-form-card reveal" style="--d:.12s">
+            <h3>Send us a message</h3>
+            <form id="contactForm" novalidate>
+              <div class="field"><label for="cName">Your name</label><input id="cName" type="text" placeholder="Your full name" required /></div>
+              <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" placeholder="+91 78933 96022" required /></div>
+              <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" placeholder="How can we help?" required></textarea></div>
+              <button type="submit" class="btn btn--primary btn--lg btn--full"><span>Send Message</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <div class="contact-form__feedback" id="contactFeedback" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#/" data-link class="brand brand--footer">
+            <span class="brand__mark"><svg viewBox="0 0 40 40"><path d="M20 6.5c-3.2 0-5 1.8-7.2 1.8-2.3 0-4 1.2-4.5 3.6-.8 3.5.4 7.2 1.7 10.8.9 2.5 1.5 5.6 2.8 8.1.8 1.5 2 1.7 3.1 1 1.2-.8 1.6-2.8 2.1-4.7.4-1.5.9-2.4 2-2.4s1.6.9 2 2.4c.5 1.9.9 3.9 2.1 4.7 1.1.7 2.3.5 3.1-1 1.3-2.5 1.9-5.6 2.8-8.1 1.3-3.6 2.5-7.3 1.7-10.8-.5-2.4-2.2-3.6-4.5-3.6-2.2 0-4-1.8-7.2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 10v13M15.5 14.5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+            <span class="brand__text"><strong>Taiba</strong><small>ADVANCED DENTAL CARE</small></span>
+          </a>
+          <p>Complete dental treatments in Hyderabad, personally led by Dr. Habeebuddin Basheer with 27 years of experience — plus at-home check-ups.</p>
+          <div class="footer__social"><a href="#/" data-link aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a><a href="tel:+917893396022" aria-label="Call us"><svg class="icon"><use href="#i-phone"/></svg></a><a href="mailto:care@taibaadvancedentalcare.com" aria-label="Email us"><svg class="icon"><use href="#i-mail"/></svg></a></div>
+        </div>
+        <div class="footer__col"><h4>Explore</h4><a href="#/" data-link>Home</a><a href="#/services" data-link>Treatments</a><a href="#/consulting" data-link>Online Consulting</a><a href="#/appointment" data-link>Book Appointment</a><a href="#/about" data-link>About Us</a></div>
+        <div class="footer__col"><h4>Treatments</h4><a href="#/services" data-link>Scaling</a><a href="#/services" data-link>Root Canal Treatment</a><a href="#/services" data-link>Filling</a><a href="#/services" data-link>FPD</a><a href="#/services" data-link>Ceramic Cap</a><a href="#/services" data-link>Implants</a><a href="#/services" data-link>Smile Design</a><a href="#/services" data-link>Orthodontics</a></div>
+        <div class="footer__col"><h4>Visit &amp; Contact</h4><span>Skill Estate ‘A’ Block, Parking Area 503, Jahara Mashid Road, Beside Qamar Function Hall, Humayun Nagar, Hyderabad</span><a href="tel:+917893396022">+91 78933 96022</a><a href="mailto:care@taibaadvancedentalcare.com">care@taibaadvancedentalcare.com</a><span>Mon – Sat · 11 AM – 2 PM &amp; 5 PM – 10 PM · Sun by appointment</span></div>
+      </div>
+      <div class="footer__bottom"><span>© <span id="year"></span> Taiba Advanced Dental Care. All rights reserved.</span><span>Dr. Habeebuddin Basheer · B.D.S, P.C.A.D · 27 Years of Experience</span></div>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING ACTION DOCK ============ -->
+  <div class="floating-dock" id="floatingDock">
+    <button class="floating-dock__chat" data-open-chat aria-label="Open care chat"><svg class="icon"><use href="#i-chat"/></svg><span class="floating-dock__ping"></span></button>
+    <a href="#/appointment" data-link class="floating-dock__book"><svg class="icon"><use href="#i-calendar"/></svg><span>Book Appointment</span></a>
+  </div>
+  <button class="back-top" id="backTop" aria-label="Back to top"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
+
+  <!-- ============ CHAT WIDGET ============ -->
+  <div class="chat-widget" id="chatWidget" aria-hidden="true">
+    <div class="chat-widget__head">
+      <div class="chat-widget__avatar">T</div>
+      <div><strong>Taiba Advanced Dental Care</strong><small><i></i> Typically replies instantly</small></div>
+      <button class="chat-widget__close" id="chatClose" aria-label="Close chat"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="chat-widget__messages" id="chatMessages"></div>
+    <div class="chat-widget__quick" id="chatQuick"></div>
+    <form class="chat-widget__input" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Type your question..." autocomplete="off" />
+      <button type="submit" aria-label="Send message"><svg class="icon"><use href="#i-arrow"/></svg></button>
+    </form>
+  </div>
+
+  <!-- ============ SERVICE DETAIL MODAL ============ -->
+  <div class="modal" id="serviceModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close-modal aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div id="serviceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ MY APPOINTMENTS DRAWER ============ -->
+  <div class="drawer" id="bookingsDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="drawerBackdrop"></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="My appointments">
+      <div class="drawer__head"><div><div class="eyebrow"><span class="eyebrow__line"></span> Your Calendar</div><h3>My Appointments</h3></div><button class="circle-btn" id="drawerClose" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="drawer__body" id="bookingsList"></div>
+      <div class="drawer__foot"><a href="#/appointment" data-link class="btn btn--primary btn--full" id="drawerBookBtn"><span>Book Another Visit</span><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
