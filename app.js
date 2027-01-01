@@ -3,6 +3,23 @@
    ============================================================ */
 (() => {
   'use strict';
+
+  /* ================= CLINIC CONFIG — EDIT THESE =================
+     whatsapp     : your WhatsApp number with country code (no + or spaces).
+                    Bookings are sent here when a patient confirms.
+     upiId        : your UPI ID (find it in GPay/PhonePe/Paytm profile).
+                    Leave '' to hide the online payment option.
+     advanceAmount: advance ₹ patients pay online to confirm (0 = none).
+     sheetsUrl    : OPTIONAL Google Apps Script URL to save every booking
+                    into a Google Sheet (setup guide in README.md).
+  ================================================================ */
+  const CONFIG = {
+    whatsapp: '917893396022',
+    upiId: '',
+    upiName: 'Taiba Advanced Dental Care',
+    advanceAmount: 200,
+    sheetsUrl: ''
+  };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const icon = (id, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -528,6 +545,60 @@
   }
   function escapeHTML(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+  /* ---------------- WHATSAPP & PAYMENT HANDOFF ---------------- */
+  const waLink = text => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text);
+  function bookingText(b){
+    return [
+      '🦷 New Appointment Booking — Taiba Advanced Dental Care',
+      '',
+      'Booking ID: ' + b.id,
+      'Visit: ' + modeLabel(b.mode),
+      'Treatment: ' + b.service,
+      'Date: ' + fmtDate(new Date(b.date + 'T12:00:00')),
+      'Time: ' + b.time,
+      'Patient: ' + b.name + (b.age ? ' (' + b.age + ' yrs)' : ''),
+      'Phone: ' + b.phone,
+      b.email ? 'Email: ' + b.email : '',
+      b.notes ? 'Notes: ' + b.notes : ''
+    ].filter(Boolean).join('\n');
+  }
+  function upiLink(b){
+    const params = new URLSearchParams({
+      pa: CONFIG.upiId, pn: CONFIG.upiName, am: String(CONFIG.advanceAmount),
+      cu: 'INR', tn: 'Advance ' + b.id + ' — ' + b.service
+    });
+    return 'upi://pay?' + params.toString();
+  }
+  function renderBookingExtras(b){
+    const slot = $('#successExtras');
+    if (!slot) return;
+    const wa = CONFIG.whatsapp ? `<a class="btn btn--wa btn--lg" href="${waLink(bookingText(b))}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><span>Send Booking on WhatsApp</span></a>
+      <small class="success-hint">Tap to open WhatsApp — press send and our team will confirm your slot instantly.</small>` : '';
+    let pay = '';
+    if (CONFIG.upiId && CONFIG.advanceAmount > 0){
+      const link = upiLink(b);
+      const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=340x340&margin=8&data=' + encodeURIComponent(link);
+      pay = `<div class="pay-card">
+        <div class="pay-card__title">${icon('shield')} Pay <b>₹${CONFIG.advanceAmount}</b> advance via UPI to confirm your slot</div>
+        <img class="pay-card__qr" src="${qr}" alt="UPI QR code for advance payment" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+        <div class="pay-card__id">UPI ID: <b>${escapeHTML(CONFIG.upiId)}</b></div>
+        <a class="btn btn--primary" href="${link}"><span>Open UPI App to Pay</span>${icon('arrow')}</a>
+        <small>Works with GPay · PhonePe · Paytm · any UPI app — or simply pay at the clinic.</small>
+      </div>`;
+    }
+    slot.innerHTML = wa + pay;
+  }
+  function notifySheets(b){
+    if (!CONFIG.sheetsUrl) return;
+    try {
+      fetch(CONFIG.sheetsUrl, { method:'POST', mode:'no-cors',
+        headers:{ 'Content-Type':'application/x-www-form-urlencoded' },
+        body:new URLSearchParams({ payload: JSON.stringify(b) }) }).catch(() => {});
+    } catch(err){}
+  }
+
+
   function validateStep3(){
     let ok = true;
     const name = $('#bName'), phone = $('#bPhone'), email = $('#bEmail'), consent = $('#bConsent');
@@ -558,8 +629,8 @@
     $$('[data-prev]').forEach(btn => btn.addEventListener('click', () => showStep(+btn.dataset.prev)));
     $$('#bookingForm input, #bookingForm textarea').forEach(el => el.addEventListener('input', () => {
       el.classList.remove('is-invalid');
-      const key = el.name;
-      if (key) $(`[data-error="${key}"]`).textContent = '';
+      const key = el.name, errEl = key ? $(`[data-error="${key}"]`) : null;
+      if (errEl) errEl.textContent = '';
     }));
     $('#bConsent').addEventListener('change', () => { $('[data-error="consent"]').textContent = ''; });
 
@@ -570,7 +641,7 @@
         id:'DTC-' + String(Math.floor(100000 + Math.random() * 900000)),
         name:$('#bName').value.trim(), phone:$('#bPhone').value.trim(), email:$('#bEmail').value.trim(),
         mode:state.mode, service:state.service, date:state.date, time:state.time,
-        notes:$('#bNotes').value.trim(), created:new Date().toISOString()
+        age:$('#bAge').value.trim(), notes:$('#bNotes').value.trim(), created:new Date().toISOString()
       };
       state.bookings.unshift(booking);
       localStorage.setItem('dtac_bookings', JSON.stringify(state.bookings));
@@ -584,6 +655,8 @@
         <div class="review-row"><span>Patient</span><strong>${escapeHTML(booking.name)}</strong></div>`;
       showStep(5);
       window.scrollTo({ top: $('#view-appointment').offsetTop + 150, behavior:'smooth' });
+      renderBookingExtras(booking);
+      notifySheets(booking);
     });
     $('#downloadIcs').addEventListener('click', () => state.lastBooking && downloadICS(state.lastBooking));
     updateBookingsBadge();
@@ -639,8 +712,12 @@
       <div class="booking-item__top"><strong>${escapeHTML(b.service)}</strong><span class="booking-item__tag">${({ clinic:'In-Clinic', home:'At-Home', online:'Online' })[b.mode] || 'Visit'}</span></div>
       <p>${fmtDate(new Date(b.date + 'T12:00:00'))} · ${b.time}</p>
       <p>${escapeHTML(b.name)} · ${b.id}</p>
-      <div class="booking-item__actions"><button data-ics="${b.id}">Add to calendar</button><button data-cancel="${b.id}">Cancel</button></div>
+      <div class="booking-item__actions"><button data-wa="${b.id}">Resend on WhatsApp</button><button data-ics="${b.id}">Add to calendar</button><button data-cancel="${b.id}">Cancel</button></div>
     </div>`).join('');
+    $$('[data-wa]', el).forEach(btn => btn.addEventListener('click', () => {
+      const b = state.bookings.find(x => x.id === btn.dataset.wa);
+      if (b && CONFIG.whatsapp) window.open(waLink(bookingText(b)), '_blank');
+    }));
     $$('[data-ics]', el).forEach(btn => btn.addEventListener('click', () => {
       const b = state.bookings.find(x => x.id === btn.dataset.ics); if (b) downloadICS(b);
     }));
@@ -719,7 +796,8 @@
         return;
       }
       fb.style.color = 'var(--deep)';
-      fb.textContent = 'Thank you, ' + name.split(' ')[0] + '! Your message has been noted — our care team will reach out shortly.';
+      const waMsg = `Hello, this is ${name}. ${msg} (Phone: ${phone})`;
+      fb.innerHTML = `Thank you, ${escapeHTML(name.split(' ')[0])}! To get the fastest reply, send it to us on WhatsApp:<br/><a class="contact-wa" href="${waLink(waMsg)}" target="_blank" rel="noopener">${icon('whatsapp')} Send on WhatsApp</a>`;
       form.reset();
     });
   }
@@ -752,6 +830,11 @@
     initServiceInteractions();
     initChat();
     initContactForm();
+    const dw = $('#dockWa');
+    if (dw){
+      if (CONFIG.whatsapp){ dw.href = waLink('Hi! I have a dental question.'); dw.hidden = false; }
+      else dw.hidden = true;
+    }
     navigate(false);
   }
   document.addEventListener('DOMContentLoaded', init);
