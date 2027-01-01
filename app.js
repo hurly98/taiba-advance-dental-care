@@ -18,7 +18,13 @@
     upiId: '',
     upiName: 'Taiba Advanced Dental Care',
     advanceAmount: 200,
-    sheetsUrl: ''
+    sheetsUrl: '',
+    /* ---- INSTANT OWNER ALERTS (all free) — fill the ones you activate ---- */
+    alertWhatsappKey: '',   // CallMeBot apikey -> alert pops up in YOUR WhatsApp
+    alertTelegramToken: '', // BotFather token -> alert in Telegram
+    alertTelegramChat: '',  // your Telegram chat/user id
+    alertEmailKey: '',      // web3forms access key -> alert in your email inbox
+    alertEmail: ''          // the email that receives alerts
   };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -599,6 +605,28 @@
   }
 
 
+  /* ---------------- INSTANT OWNER ALERTS ---------------- */
+  function sendAlert(title, lines){
+    const text = title + '\n' + lines.filter(Boolean).join('\n');
+    try {
+      if (CONFIG.alertWhatsappKey && CONFIG.whatsapp){
+        new Image().src = 'https://api.callmebot.com/whatsapp.php?phone=%2B' + CONFIG.whatsapp +
+          '&text=' + encodeURIComponent(text) + '&apikey=' + encodeURIComponent(CONFIG.alertWhatsappKey);
+      }
+      if (CONFIG.alertTelegramToken && CONFIG.alertTelegramChat){
+        fetch('https://api.telegram.org/bot' + CONFIG.alertTelegramToken + '/sendMessage', {
+          method:'POST', headers:{ 'Content-Type':'application/json' },
+          body: JSON.stringify({ chat_id: CONFIG.alertTelegramChat, text })
+        }).catch(() => {});
+      }
+      if (CONFIG.alertEmailKey && CONFIG.alertEmail){
+        const fd = new URLSearchParams({ access_key: CONFIG.alertEmailKey, subject: title,
+          from_name: 'Taiba Website', message: text });
+        fetch('https://api.web3forms.com/submit', { method:'POST', body: fd }).catch(() => {});
+      }
+    } catch(err){}
+  }
+
   function validateStep3(){
     let ok = true;
     const name = $('#bName'), phone = $('#bPhone'), email = $('#bEmail'), consent = $('#bConsent');
@@ -657,6 +685,13 @@
       window.scrollTo({ top: $('#view-appointment').offsetTop + 150, behavior:'smooth' });
       renderBookingExtras(booking);
       notifySheets(booking);
+      sendAlert('🦷 NEW BOOKING — ' + booking.id, [
+        modeLabel(booking.mode) + ' · ' + booking.service,
+        fmtDate(new Date(booking.date + 'T12:00:00')) + ' at ' + booking.time,
+        booking.name + (booking.age ? ' (' + booking.age + ' yrs)' : '') + ' · ' + booking.phone,
+        booking.email ? booking.email : '',
+        booking.notes ? 'Note: ' + booking.notes : ''
+      ]);
     });
     $('#downloadIcs').addEventListener('click', () => state.lastBooking && downloadICS(state.lastBooking));
     updateBookingsBadge();
@@ -798,6 +833,7 @@
       fb.style.color = 'var(--deep)';
       const waMsg = `Hello, this is ${name}. ${msg} (Phone: ${phone})`;
       fb.innerHTML = `Thank you, ${escapeHTML(name.split(' ')[0])}! To get the fastest reply, send it to us on WhatsApp:<br/><a class="contact-wa" href="${waLink(waMsg)}" target="_blank" rel="noopener">${icon('whatsapp')} Send on WhatsApp</a>`;
+      sendAlert('✉️ WEBSITE MESSAGE', [name + ' · ' + phone, msg]);
       form.reset();
     });
   }
@@ -813,6 +849,14 @@
       const cLink = e.target.closest('#chatMessages a[data-link]');
       if (cLink){ closeChat(); }
     });
+    let lastCallPing = 0;
+    document.addEventListener('click', e => {
+      const tel = e.target.closest('a[href^="tel:"]');
+      if (tel && Date.now() - lastCallPing > 30000){
+        lastCallPing = Date.now();
+        sendAlert('📞 CALL FROM WEBSITE', ['Someone tapped your clinic phone number on the website just now.', 'Time: ' + new Date().toLocaleTimeString('en-IN')]);
+      }
+    }, true);
     window.addEventListener('hashchange', () => navigate(true));
   }
 
